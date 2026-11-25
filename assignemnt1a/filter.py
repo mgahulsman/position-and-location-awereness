@@ -49,7 +49,7 @@ class GNGSA:
     vdop: float
     
 
-def structure_data(nmea_path: str):
+def structure_data(nmea_path: str) -> tuple[list[GPGSV], list[GNGGA], list[GNGSA]]:
     # NOTE: you can change this to structe the data correct and than extract the
     with open(nmea_path, "r", encoding="utf-8") as file:
         line_number = 0
