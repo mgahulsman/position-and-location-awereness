@@ -62,27 +62,27 @@ def structure_data(nmea_path: str):
         for line in file:
             # Docs: https://community.surveyinghub.com/t/nmea-gpgsv-messages/61
             if line.startswith("NMEA,$GPGSV"):        
-                        parts = line.strip().split(",")
-                        elevation = parts[4]
-                        if int(elevation) > 90:
-                            raise ValueError("Wrong attribute, elevation has max. 90 degrees")
-                        azimuth = parts[5]
-                        in_range_azimuth = (0 <= int(azimuth) < 360)
-                        if not in_range_azimuth:
-                            raise ValueError("Wrong attribute, azimuth should be in between 0 and 360 degrees.")
-                        print(f"line {line_number}: elevation {elevation}, azimuth {azimuth}")
-                        GPGSV_list.append(GPGSV(elevation=elevation, azimuth=azimuth))
+                parts = line.strip().split(",")
+                elevation = parts[4]
+                if int(elevation) > 90:
+                    raise ValueError("Wrong attribute, elevation has max. 90 degrees")
+                azimuth = parts[5]
+                in_range_azimuth = (0 <= int(azimuth) < 360)
+                if not in_range_azimuth:
+                    raise ValueError("Wrong attribute, azimuth should be in between 0 and 360 degrees.")
+                print(f"line {line_number}: elevation {elevation}, azimuth {azimuth}")
+                GPGSV_list.append(GPGSV(elevation=elevation, azimuth=azimuth))
 
             # Docs: https://community.surveyinghub.com/t/nmea-gpgga-messages/58
             elif line.startswith("NMEA,$GNGGA"):
-                        parts = line.strip().split(",")
-                        lat = parts[3]
-                        lon = parts[5]
-                        lat_lon_pairs.append(((lat, lon)))
-                        # TO be added: height
-                        # Might be a good hint: Height of geoid above WGS84 ellipsoid is an attribute
-                        print(f"line {line_number}: lat {lat}, lon {lon}")
-                        GNGGA_list.append(GNGGA(lat=lat, lon=lon))
+                parts = line.strip().split(",")
+                lat = parts[3]
+                lon = parts[5]
+                lat_lon_pairs.append(((lat, lon)))
+                # TO be added: height
+                # Might be a good hint: Height of geoid above WGS84 ellipsoid is an attribute
+                print(f"line {line_number}: lat {lat}, lon {lon}")
+                GNGGA_list.append(GNGGA(lat=lat, lon=lon))
 
             elif line.startswith("NMEA,$GNGSA"):
                 parts = line.strip().split(",")
