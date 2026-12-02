@@ -6,6 +6,8 @@ from urllib.request import urlopen
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 
+from projection import proj_transform
+
 # Free the arrow keys (by default left/right = back/forward in the view history)
 for _key in ("left", "right"):
     for _keymap in ("keymap.back", "keymap.forward"):
@@ -258,6 +260,56 @@ def plot_triangles(triangles, ax=None, show=True, save_path=None, title=None, ba
 
     if save_path:
         _save(ax, save_path)
+    if show:
+        plt.show()
+    return ax
+
+
+def plot_latlon_points(latlon, ax=None, show=True, save_path=None, title=None, basemap=True):
+    """
+    Plot points given in latitude/longitude (decimal degrees, e.g. the GNGGA
+    fixes of part 1) on top of the OpenBasiskaart. The points are projected from
+    WGS84 (EPSG:4326) to RD New (EPSG:28992, the CRS of the map) with PROJ.
+
+    latlon: list of (lat, lon) in decimal degrees.
+    """
+    if ax is None:
+        ax = _new_axes()
+
+    # cs2cs needs 3 values per line, the height (0) is passed through unchanged
+    rd = proj_transform([(lat, lon, 0.0) for lat, lon in latlon],
+                        source="EPSG:4326", target="EPSG:28992")
+    xs = [p[0] for p in rd]
+    ys = [p[1] for p in rd]
+    # repeat the first point at the end, so the line goes back from the end to the start
+    ax.plot(xs + xs[:1], ys + ys[:1], color="tab:blue", linewidth=0.8, alpha=0.6, zorder=2)
+    ax.scatter(xs, ys, color="tab:red", s=12, zorder=3)
+
+    # add some margin, so the surroundings are visible (and the view is never zero sized)
+    ax.update_datalim([(min(xs) - 20, min(ys) - 20), (max(xs) + 20, max(ys) + 20)])
+    ax.autoscale_view()
+
+    _style_map_axes(ax, title or f"{len(latlon)} GNSS fixes")
+    if basemap:
+        add_basemap(ax)
+
+    if save_path:
+        _save(ax, save_path)
+    if show:
+        plt.show()
+    return ax
+
+
+def plot_rectangle(ax, corners, label=None, show=False):
+    """
+    Draw a rectangle (or any polygon) given by its corners in RD New on an
+    existing map, e.g. the one returned by plot_latlon_points.
+    """
+    ax.add_patch(Polygon(corners, closed=True, fill=False, edgecolor="tab:orange",
+                         linewidth=2, zorder=4, label=label))
+    if label:
+        ax.legend(loc="lower left")
+    ax.figure.canvas.draw_idle()
     if show:
         plt.show()
     return ax
