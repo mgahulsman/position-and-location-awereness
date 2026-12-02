@@ -1,7 +1,9 @@
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 
+from error_propagation import area_error, height_error, perimeter_error, point_covariances
 from geometry import Polygon, Triangulation
 from part5_visualization import plot_projected_points, plot_triangles
 from projection import project_csv_to_rdnap
@@ -19,13 +21,16 @@ def polygon_perimeter(polygon):
 
 if __name__ == "__main__":
     points = project_csv_to_rdnap(CSV_PATH, method="proj")  # or method="nsgi" for the NSGI API
-    for p in points:
-        print(f"{p.name}: x={p.x:.3f} y={p.y:.3f} NAP={p.z:.3f}")
+    covs = point_covariances(CSV_PATH)  # 1 sigma errors from emma.pdf
+    for p, c in zip(points, covs):
+        sx, sy, sz = np.sqrt(np.diag(c))
+        print(f"{p.name}: x={p.x:.3f} ± {sx:.3f}  y={p.y:.3f} ± {sy:.3f}  NAP={p.z:.3f} ± {sz:.3f}")
 
     polygon = Polygon(points)
-    print(f"\narea: {polygon_area(polygon):.3f} m2")
-    print(f"perimeter: {polygon_perimeter(polygon):.3f} m")
-    print(f"average height: {sum(p.z for p in polygon.points) / len(polygon.points):.3f} m NAP")
+    height = sum(p.z for p in polygon.points) / len(polygon.points)
+    print(f"\narea: {polygon_area(polygon):.3f} ± {area_error(points, covs):.3f} m2")
+    print(f"perimeter: {polygon_perimeter(polygon):.3f} ± {perimeter_error(points, covs):.3f} m")
+    print(f"average height: {height:.3f} ± {height_error(covs):.3f} m NAP")
 
     # one plt.show() for both plots, calling it twice gives a SystemError on mac
     triangles = Triangulation.triangulate(polygon)
