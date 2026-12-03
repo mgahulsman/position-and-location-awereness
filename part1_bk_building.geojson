@@ -1,0 +1,789 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Faculty of Architecture and the Built Environment",
+        "num_epochs": 40
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.371536666666667,
+              52.00637333333334
+            ],
+            [
+              4.371513333333334,
+              52.00637166666667
+            ],
+            [
+              4.37151,
+              52.00635833333334
+            ],
+            [
+              4.37151,
+              52.006350000000005
+            ],
+            [
+              4.371523333333333,
+              52.00634333333334
+            ],
+            [
+              4.371535,
+              52.00633333333334
+            ],
+            [
+              4.37155,
+              52.00632833333334
+            ],
+            [
+              4.371561666666667,
+              52.00631833333333
+            ],
+            [
+              4.371573333333333,
+              52.00631166666667
+            ],
+            [
+              4.371585,
+              52.006305000000005
+            ],
+            [
+              4.3716116666666665,
+              52.006303333333335
+            ],
+            [
+              4.371626666666667,
+              52.006303333333335
+            ],
+            [
+              4.371645,
+              52.00630833333333
+            ],
+            [
+              4.3716816666666665,
+              52.00633333333334
+            ],
+            [
+              4.3717033333333335,
+              52.006355
+            ],
+            [
+              4.371721666666667,
+              52.00637166666667
+            ],
+            [
+              4.371731666666666,
+              52.00638833333334
+            ],
+            [
+              4.371741666666667,
+              52.00640333333334
+            ],
+            [
+              4.371746666666667,
+              52.00642
+            ],
+            [
+              4.371746666666667,
+              52.00643166666667
+            ],
+            [
+              4.371756666666667,
+              52.00644333333333
+            ],
+            [
+              4.371756666666667,
+              52.006455
+            ],
+            [
+              4.371761666666667,
+              52.00646666666667
+            ],
+            [
+              4.371763333333333,
+              52.006475
+            ],
+            [
+              4.371765,
+              52.006485000000005
+            ],
+            [
+              4.37177,
+              52.00650166666666
+            ],
+            [
+              4.37177,
+              52.00651833333333
+            ],
+            [
+              4.371766666666667,
+              52.00653166666666
+            ],
+            [
+              4.371763333333333,
+              52.00654333333333
+            ],
+            [
+              4.371754999999999,
+              52.006551666666674
+            ],
+            [
+              4.371731666666666,
+              52.00656166666666
+            ],
+            [
+              4.37172,
+              52.00656166666666
+            ],
+            [
+              4.371705,
+              52.006569999999996
+            ],
+            [
+              4.371683333333333,
+              52.006571666666666
+            ],
+            [
+              4.371668333333333,
+              52.006575000000005
+            ],
+            [
+              4.37146,
+              52.00633166666667
+            ],
+            [
+              4.37146,
+              52.00633166666667
+            ],
+            [
+              4.371458333333334,
+              52.00633
+            ],
+            [
+              4.371456666666666,
+              52.00633
+            ],
+            [
+              4.371456666666666,
+              52.00633
+            ],
+            [
+              4.371536666666667,
+              52.00637333333334
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 0,
+        "time_utc": "104723.000",
+        "altitude_msl": 0.7
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371536666666667,
+          52.00637333333334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 1,
+        "time_utc": "104724.000",
+        "altitude_msl": -1.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371513333333334,
+          52.00637166666667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 2,
+        "time_utc": "104725.000",
+        "altitude_msl": -2.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.37151,
+          52.00635833333334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 3,
+        "time_utc": "104726.000",
+        "altitude_msl": -2.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.37151,
+          52.006350000000005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 4,
+        "time_utc": "104727.000",
+        "altitude_msl": -2.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371523333333333,
+          52.00634333333334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 5,
+        "time_utc": "104728.000",
+        "altitude_msl": -1.9
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371535,
+          52.00633333333334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 6,
+        "time_utc": "104729.000",
+        "altitude_msl": -1.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.37155,
+          52.00632833333334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 7,
+        "time_utc": "104730.000",
+        "altitude_msl": -1.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371561666666667,
+          52.00631833333333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 8,
+        "time_utc": "104731.000",
+        "altitude_msl": -0.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371573333333333,
+          52.00631166666667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 9,
+        "time_utc": "104732.000",
+        "altitude_msl": -0.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371585,
+          52.006305000000005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 10,
+        "time_utc": "104733.000",
+        "altitude_msl": -0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.3716116666666665,
+          52.006303333333335
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 11,
+        "time_utc": "104734.000",
+        "altitude_msl": 0.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371626666666667,
+          52.006303333333335
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 12,
+        "time_utc": "104735.000",
+        "altitude_msl": 0.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371645,
+          52.00630833333333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 13,
+        "time_utc": "104736.000",
+        "altitude_msl": -0.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.3716816666666665,
+          52.00633333333334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 14,
+        "time_utc": "104737.000",
+        "altitude_msl": -0.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.3717033333333335,
+          52.006355
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 15,
+        "time_utc": "104738.000",
+        "altitude_msl": -0.9
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371721666666667,
+          52.00637166666667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 16,
+        "time_utc": "104739.000",
+        "altitude_msl": -1.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371731666666666,
+          52.00638833333334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 17,
+        "time_utc": "104740.000",
+        "altitude_msl": -1.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371741666666667,
+          52.00640333333334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 18,
+        "time_utc": "104741.000",
+        "altitude_msl": -1.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371746666666667,
+          52.00642
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 19,
+        "time_utc": "104742.000",
+        "altitude_msl": -2.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371746666666667,
+          52.00643166666667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 20,
+        "time_utc": "104743.000",
+        "altitude_msl": -2.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371756666666667,
+          52.00644333333333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 21,
+        "time_utc": "104744.000",
+        "altitude_msl": -2.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371756666666667,
+          52.006455
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 22,
+        "time_utc": "104745.000",
+        "altitude_msl": -2.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371761666666667,
+          52.00646666666667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 23,
+        "time_utc": "104746.000",
+        "altitude_msl": -2.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371763333333333,
+          52.006475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 24,
+        "time_utc": "104747.000",
+        "altitude_msl": -2.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371765,
+          52.006485000000005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 25,
+        "time_utc": "104748.000",
+        "altitude_msl": -2.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.37177,
+          52.00650166666666
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 26,
+        "time_utc": "104749.000",
+        "altitude_msl": -2.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.37177,
+          52.00651833333333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 27,
+        "time_utc": "104750.000",
+        "altitude_msl": -2.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371766666666667,
+          52.00653166666666
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 28,
+        "time_utc": "104751.000",
+        "altitude_msl": -2.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371763333333333,
+          52.00654333333333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 29,
+        "time_utc": "104752.000",
+        "altitude_msl": -2.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371754999999999,
+          52.006551666666674
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 30,
+        "time_utc": "104753.000",
+        "altitude_msl": -3.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371731666666666,
+          52.00656166666666
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 31,
+        "time_utc": "104754.000",
+        "altitude_msl": -4.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.37172,
+          52.00656166666666
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 32,
+        "time_utc": "104755.000",
+        "altitude_msl": -4.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371705,
+          52.006569999999996
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 33,
+        "time_utc": "104756.000",
+        "altitude_msl": -4.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371683333333333,
+          52.006571666666666
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 34,
+        "time_utc": "104757.000",
+        "altitude_msl": -4.7
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371668333333333,
+          52.006575000000005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 35,
+        "time_utc": "104840.000",
+        "altitude_msl": -6.9
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.37146,
+          52.00633166666667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 36,
+        "time_utc": "104841.000",
+        "altitude_msl": -7.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.37146,
+          52.00633166666667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 37,
+        "time_utc": "104842.000",
+        "altitude_msl": -7.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371458333333334,
+          52.00633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 38,
+        "time_utc": "104843.000",
+        "altitude_msl": -7.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371456666666666,
+          52.00633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "epoch_idx": 39,
+        "time_utc": "104844.000",
+        "altitude_msl": -7.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.371456666666666,
+          52.00633
+        ]
+      }
+    }
+  ]
+}
