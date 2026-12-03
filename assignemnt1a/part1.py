@@ -1,121 +1,116 @@
-#%%
-import math
+import json
+from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import least_squares
 
-from filter import extract_lists, nmea_to_degrees
-import matplotlib.pyplot as plt
-
-from part5_visualization import plot_latlon_points, plot_rectangle
-from projection import proj_transform
-
-NMEA_PATH = Path(__file__).parent / "RTK_measurements" / "part 1 bouwpub close.nmea"
+@dataclass
+class GNGGA:
+    time_utc: str
+    lat: float
+    lon: float
+    altitude: float
 
 
-def latlon_to_rd(latlon):
-    # WGS84 (EPSG:4326) -> RD New (EPSG:28992), so the fit is done in metres
-    rd = proj_transform([(lat, lon, 0.0) for lat, lon in latlon], source="EPSG:4326", target="EPSG:28992")
-    return np.array([(x, y) for x, y, _ in rd])
+def nmea_to_decimal_degrees(raw_val: str, direction: str) -> float:
+    """Convert NMEA DDMM.MMMM format to decimal degrees."""
+    val = float(raw_val)
+    degrees = int(val // 100)
+    minutes = val - (degrees * 100)
+    decimal_deg = degrees + (minutes / 60.0)
+    if direction in ("S", "W"):
+        decimal_deg = -decimal_deg
+    return decimal_deg
 
 
-def distance_to_rectangle(points, cx, cy, width, height, angle):
-    # signed distance of every point to the rectangle outline:
-    # > 0 outside the rectangle, < 0 inside
-    c, s = math.cos(angle), math.sin(angle)
-    dx, dy = points[:, 0] - cx, points[:, 1] - cy
-    u = dx * c + dy * s     # along the width
-    v = -dx * s + dy * c    # along the height
-    du = np.abs(u) - width / 2
-    dv = np.abs(v) - height / 2
-    outside = np.hypot(np.maximum(du, 0), np.maximum(dv, 0))
-    inside = np.minimum(np.maximum(du, dv), 0)
-    return outside + inside
+def parse_gngga(nmea_path: str) -> list[GNGGA]:
+    """Extract valid GNGGA fixes in decimal degrees (WGS84)."""
+    fixes: list[GNGGA] = []
+
+    with open(nmea_path, "r", encoding="utf-8") as file:
+        for line in file:
+            # Handle both 'NMEA,$GNGGA...' and raw '$GNGGA...' lines
+            clean_line = line.strip().split("*")[0]
+            if clean_line.startswith("NMEA,"):
+                clean_line = clean_line[5:]
+
+            if not clean_line.startswith(("$GNGGA", "$GPGGA")):
+                continue
+
+            parts = clean_line.split(",")
+            # Skip epochs with missing coordinates or invalid fix quality (0 = no fix)
+            if len(parts) < 10 or not parts[2] or not parts[4] or parts[6] == "0":
+                continue
+
+            time_utc = parts[1]
+            lat = nmea_to_decimal_degrees(parts[2], parts[3])
+            lon = nmea_to_decimal_degrees(parts[4], parts[5])
+            altitude = float(parts[9]) if parts[9] else 0.0
+
+            fixes.append(GNGGA(time_utc=time_utc, lat=lat, lon=lon, altitude=altitude))
+
+    return fixes
 
 
-def fit_rectangle(points):
-    # Finds the rectangle (centre, width, height, rotation) whose outline has the
-    # smallest RMSE to the points. The distance of a point is its distance to the
-    # closest side of the rectangle. The fit is started from the bounding box at
-    # several angles, so it doesn't get stuck in a local minimum.
-    points = np.asarray(points, dtype=float)
+def extract_part1_geojson(
+    nmea_path: str = "C:/Users/maart/EigenMappen/Studie/geomatics/Q2-2026/GEO1003/assignment-position-and-location-awereness/assignemnt1a/RTK_measurements/part1_mobile_data.nmea",
+    output_path: str = "part1_bk_building.geojson",
+) -> dict:
+    """Build and save a WGS84 GeoJSON containing the closed polygon and individual track points."""
+    fixes = parse_gngga(nmea_path)
 
-    def residuals(params):
-        return distance_to_rectangle(points, *params)
+    if len(fixes) < 3:
+        raise ValueError(f"Not enough valid fixes ({len(fixes)}) to form a polygon.")
 
-    best = None
-    for angle in np.radians(np.arange(0, 90, 5)):
-        c, s = math.cos(angle), math.sin(angle)
-        u = points[:, 0] * c + points[:, 1] * s
-        v = -points[:, 0] * s + points[:, 1] * c
-        um, vm = (u.min() + u.max()) / 2, (v.min() + v.max()) / 2
-        start = [um * c - vm * s, um * s + vm * c, np.ptp(u), np.ptp(v), angle]
-        result = least_squares(residuals, start)
-        if best is None or result.cost < best.cost:
-            best = result
+    # GeoJSON requires [longitude, latitude] order
+    ring = [[fix.lon, fix.lat] for fix in fixes]
 
-    cx, cy, width, height, angle = (float(v) for v in best.x)
-    width, height = abs(width), abs(height)
-    if width < height:  # width is always the long side
-        width, height, angle = height, width, angle + math.pi / 2
-    angle = angle % math.pi
+    # Close the polygon ring by repeating the first coordinate at the end
+    if ring[0] != ring[-1]:
+        ring.append(ring[0])
 
-    rmse = math.sqrt(np.mean(residuals((cx, cy, width, height, angle)) ** 2))
-    return {
-        "center": (cx, cy),
-        "width": width,
-        "height": height,
-        "angle": math.degrees(angle),  # angle of the long side, counter clockwise from the x axis (east)
-        "rmse": rmse,
-        "corners": rectangle_corners(cx, cy, width, height, angle),
+    features = [
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "Faculty of Architecture and the Built Environment",
+                "num_epochs": len(fixes),
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [ring],
+            },
+        }
+    ]
+
+    # Also include individual points so you can inspect outliers/vertices in QGIS
+    for idx, fix in enumerate(fixes):
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {
+                    "epoch_idx": idx,
+                    "time_utc": fix.time_utc,
+                    "altitude_msl": fix.altitude,
+                },
+                "geometry": {
+                    "type": "Point",
+                    "coordinates": [fix.lon, fix.lat],
+                },
+            }
+        )
+
+    geojson_data = {
+        "type": "FeatureCollection",
+        "crs": {
+            "type": "name",
+            "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"},
+        },
+        "features": features,
     }
 
-
-def rectangle_corners(cx, cy, width, height, angle):
-    # the four corners of a rectangle, angle in radians
-    c, s = math.cos(angle), math.sin(angle)
-    return [(cx + a * width / 2 * c - b * height / 2 * s, cy + a * width / 2 * s + b * height / 2 * c)
-            for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-
-
-def rectangle_area_perimeter(rect):
-    width, height = rect["width"], rect["height"]
-    return width * height, 2 * (width + height)
-
-
-def shrink_rectangle(rect, offset=2.0):
-    # moves every side of the rectangle `offset` metres inwards, the centre and
-    # rotation stay the same, so the width and height both get 2 * offset smaller
-    width = rect["width"] - 2 * offset
-    height = rect["height"] - 2 * offset
-    if width <= 0 or height <= 0:
-        raise ValueError(f"rectangle is too small to shrink by {offset} m")
-    cx, cy = rect["center"]
-    return {
-        **rect,
-        "width": width,
-        "height": height,
-        "corners": rectangle_corners(cx, cy, width, height, math.radians(rect["angle"])),
-    }
+    Path(output_path).write_text(json.dumps(geojson_data, indent=2), encoding="utf-8")
+    return geojson_data
 
 
 if __name__ == "__main__":
-    _, fixes, _ = extract_lists(NMEA_PATH)
-    latlon = [(nmea_to_degrees(f.lat), nmea_to_degrees(f.lon)) for f in fixes]
-
-    # the points were measured around the building, so the building is the
-    # fitted rectangle with 2 m taken off every side
-    rect = shrink_rectangle(fit_rectangle(latlon_to_rd(latlon)), offset=2.0)
-    print(f"centre: x={rect['center'][0]:.3f} y={rect['center'][1]:.3f} (RD)")
-    print(f"size: {rect['width']:.3f} x {rect['height']:.3f} m")
-    print(f"rotation: {rect['angle']:.2f} degrees")
-    area, perimeter = rectangle_area_perimeter(rect)
-    print(f"area: {area:.3f} m2")
-    print(f"perimeter: {perimeter:.3f} m")
-    print(f"RMSE of the fit: {rect['rmse']:.3f} m")
-
-    ax = plot_latlon_points(latlon, title=NMEA_PATH.stem, show=False)
-    plot_rectangle(ax, rect["corners"],
-                   label=f"building (fit - 2 m) {rect['width']:.1f} x {rect['height']:.1f} m")
-    plt.show()
+    extract_part1_geojson()
